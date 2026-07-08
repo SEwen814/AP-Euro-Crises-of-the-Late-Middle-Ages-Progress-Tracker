@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP European History Mini-Unit Evidence Tracker</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        color: #333;
+    }
+    .container {
+        max-width: 1220px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    }
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+        padding: 34px 20px;
+    }
+    .header h1 { font-size: 2.35em; margin-bottom: 8px; }
+    .header p { opacity: .94; font-size: 1.08em; }
+    .notice {
+        background: #fff8df;
+        border-left: 5px solid #d6a500;
+        padding: 14px 18px;
+        margin: 0;
+        line-height: 1.4;
+    }
+    .top-strip {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr;
+        gap: 16px;
+        background: #f8f9ff;
+        border-bottom: 1px solid #e1e5ff;
+        padding: 22px 34px;
+        align-items: start;
+    }
+    .box {
+        background: white;
+        border-left: 5px solid #667eea;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+    .box h2, .section h2 { color: #667eea; }
+    .box h2 { font-size: 1.12em; margin-bottom: 8px; }
+    .small-note { color: #666; font-size: .9em; line-height: 1.35; margin: 6px 0 10px; }
+    .content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 34px;
+    }
+    .section { display: flex; flex-direction: column; gap: 18px; }
+    .section h2 {
+        font-size: 1.45em;
+        border-bottom: 3px solid #667eea;
+        padding-bottom: 9px;
+    }
+    label { display: block; font-weight: 650; margin: 13px 0 6px; }
+    input, select, textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 2px solid #ddd;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 1em;
+        background: #fff;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102,126,234,.15);
+    }
+    select:disabled, input:disabled, textarea:disabled { background: #f2f2f2; color: #777; }
+    button {
+        border: none;
+        border-radius: 7px;
+        padding: 11px 17px;
+        font-size: .96em;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        margin-top: 8px;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(102,126,234,.25); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .green { background: #28a745; }
+    .gray { background: #6c757d; }
+    .red { background: #dc3545; }
+    .orange { background: #f08c00; }
+    .concepts-list {
+        background: #f8f9ff;
+        border-left: 4px solid #667eea;
+        border-radius: 7px;
+        padding: 14px;
+    }
+    .concept-item {
+        background: white;
+        border-left: 4px solid #764ba2;
+        border-radius: 6px;
+        padding: 12px;
+        margin: 8px 0;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        line-height: 1.35;
+    }
+    .concept-item input[type="checkbox"] {
+        width: auto;
+        flex-shrink: 0;
+        margin-top: 4px;
+        transform: scale(1.1);
+        cursor: pointer;
+    }
+    .objective-content { flex: 1; }
+    .objective-label {
+        margin: 0;
+        font-weight: 600;
+        cursor: pointer;
+        line-height: 1.38;
+    }
+    .objective-explanation {
+        display: none;
+        margin-top: 10px;
+    }
+    .objective-explanation.show { display: block; }
+    .objective-explanation textarea {
+        min-height: 74px;
+        font-size: .96em;
+    }
+    .concept-title { color: #667eea; font-weight: 800; margin: 8px 0; font-size: 1.05em; }
+    .step-card {
+        border: 1px solid #e4e6f7;
+        border-radius: 9px;
+        padding: 13px;
+        background: #fbfbff;
+    }
+    .source-help {
+        background: #eef7ff;
+        border-left: 4px solid #2f80ed;
+        border-radius: 7px;
+        padding: 12px;
+        font-size: .92em;
+        line-height: 1.4;
+    }
+    .source-help ul { margin-left: 20px; margin-top: 7px; }
+    .success-message, .error-message {
+        padding: 12px;
+        border-radius: 7px;
+        margin-top: 8px;
+        display: none;
+        line-height: 1.35;
+    }
+    .success-message { background: #d4edda; color: #155724; }
+    .error-message { background: #f8d7da; color: #721c24; }
+    .show { display: block; }
+    .entries-section { grid-column: 1/-1; border-top: 2px solid #ddd; padding-top: 28px; }
+    .entry-card {
+        position: relative;
+        background: #f8f9ff;
+        border-left: 4px solid #764ba2;
+        border-radius: 7px;
+        padding: 16px;
+        margin: 13px 0;
+    }
+    .entry-card h4 { color: #667eea; margin-bottom: 7px; padding-right: 70px; }
+    .entry-card p { margin: 5px 0; line-height: 1.42; }
+    .delete-btn {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        background: #ff6b6b;
+        padding: 6px 10px;
+        font-size: .8em;
+        margin: 0;
+    }
+    .mapping-mini {
+        background: white;
+        border-left: 3px solid #667eea;
+        border-radius: 5px;
+        padding: 9px;
+        margin: 7px 0;
+    }
+    .empty-state {
+        color: #888;
+        font-style: italic;
+        text-align: center;
+        padding: 24px;
+        background: #fafafa;
+        border-radius: 8px;
+    }
+    .chart-preview {
+        overflow-x: auto;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-top: 12px;
+    }
+    table { border-collapse: collapse; width: 100%; font-size: .9em; }
+    th { background: #667eea; color: white; text-align: left; padding: 8px; }
+    td { border-bottom: 1px solid #e6e6e6; padding: 8px; vertical-align: top; }
+    tr:nth-child(even) td { background: #fafaff; }
+    .lo-cell { min-width: 260px; font-weight: 650; color: #4f5fb8; }
+    .short-cell { min-width: 140px; }
+    .wide-cell { min-width: 280px; }
+    .disabled-note {
+        color: #7a5b00;
+        background: #fff8df;
+        border-left: 4px solid #d6a500;
+        border-radius: 7px;
+        padding: 12px;
+        line-height: 1.4;
+    }
+    @media (max-width: 900px) {
+        .top-strip, .content { grid-template-columns: 1fr; padding: 22px; }
+        .header h1 { font-size: 1.85em; }
+    }
+    @media print {
+        body { background: white; padding: 0; }
+        .top-strip, .section:not(.entries-section), .btn-row, .notice, .entry-card, #entriesList { display: none !important; }
+        .container { box-shadow: none; border-radius: 0; }
+        .header { background: white; color: black; padding: 10px; }
+        .content { padding: 0; display: block; }
+        th { background: #eee !important; color: black !important; }
+        table { font-size: 10pt; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 AP European History Mini-Unit Evidence Tracker</h1>
+        <p id="unitSubtitle">Unit 0.0: Middle Ages Context for AP European History</p>
+    </div>
+
+    <div class="notice">
+        <strong>Purpose:</strong> Use this tracker to collect evidence for the short context mini-unit before the main AP European History course content begins. Record the evidence first, then decide which learning objective or objectives it supports.
+    </div>
+
+    <div class="top-strip">
+        <div class="box">
+            <h2>1. Mini-Unit</h2>
+            <p><strong>Unit 0.0:</strong> Middle Ages Context for AP European History</p>
+            <p class="small-note">This mini-unit focuses on late medieval crises and how they helped shape Europe’s transition toward the Renaissance and Age of Discovery.</p>
+            <p class="small-note" id="unitStatus">This mini-unit is ready to use.</p>
+        </div>
+        <div class="box">
+            <h2>2. Student Setup</h2>
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Type name once">
+            <p class="small-note" id="currentStudentDisplay">Current student: Not saved yet</p>
+            <button onclick="saveStudentName()">Save Name</button>
+        </div>
+        <div class="box">
+            <h2>Reset Options</h2>
+            <p class="small-note">Use after exporting, or when students need a clean screen.</p>
+            <div class="btn-row">
+                <button class="gray" onclick="clearCurrentEntryOnly()">Clear Current Entry</button>
+                <button class="orange" onclick="resetMiniUnit()">Reset This Mini-Unit</button>
+                <button class="red" onclick="fullResetEverything()">Full Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <h2>✍️ Add Evidence</h2>
+
+            <div class="step-card">
+                <label>Step 1: Record the evidence and citation first</label>
+                <p class="small-note">Students should capture the evidence and where it came from before deciding which learning objectives it supports.</p>
+
+                <label for="sourceType">Source Type</label>
+                <select id="sourceType">
+                    <option value="Textbook">Textbook</option>
+                    <option value="Primary Source">Primary Source</option>
+                    <option value="Academic Article / Database">Academic Article / Database</option>
+                    <option value="Museum / Archive / Library Website">Museum / Archive / Library Website</option>
+                    <option value="Other Online Source">Other Online Source</option>
+                    <option value="Class Notes / Slides">Class Notes / Slides</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="sourceTitle">Source Title / Website / Textbook</label>
+                <input type="text" id="sourceTitle" placeholder="Example: Western Civilization textbook, British Library, class slides">
+
+                <label for="sourceLocation">Page Number</label>
+                <input type="text" id="sourceLocation" placeholder="Example: p. 235">
+
+                <label for="sourceUrl">URL, if online</label>
+                <input type="url" id="sourceUrl" placeholder="https://...">
+
+                <div class="source-help">
+                    <strong>Reliable online source examples:</strong>
+                    <ul>
+                        <li>Library of Congress, National Archives, British Library, museum collections</li>
+                        <li>Fordham Internet History Sourcebooks, university history departments</li>
+                        <li>JSTOR, Gale, EBSCO, or other school-library databases</li>
+                        <li>Avoid random blogs, anonymous sites, and AI-generated summaries unless your teacher approves them.</li>
+                    </ul>
+                </div>
+
+                <label for="textbookExcerpt">Evidence</label>
+                <textarea id="textbookExcerpt" placeholder="Paste, quote, paraphrase, or summarize the evidence here..."></textarea>
+            </div>
+
+            <div class="step-card">
+                <label>Step 2: Check learning objectives and explain the connection</label>
+                <p class="small-note">Check each learning objective that applies. A writing box will appear under every objective students select.</p>
+                <div id="objectiveChecklist" class="concepts-list">
+                    <p style="color:#999;">Loading learning objectives...</p>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button onclick="addEntry()">Save Entry</button>
+                <button class="gray" onclick="clearCurrentEntryOnly()">Clear Entry</button>
+            </div>
+            <div class="success-message" id="successMessage"></div>
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Learning Objectives Reference</h2>
+            <div id="referencePanel" class="concepts-list">
+                <p style="color:#999;">Loading learning objectives...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="section entries-section">
+            <h2>📖 Saved Work + Export</h2>
+            <p class="small-note">Export creates a concise chart organized by learning objective. Students should export before switching devices or browsers.</p>
+            <div class="btn-row">
+                <button class="green" onclick="exportChartHTML()">Download Chart Report</button>
+                <button class="green" onclick="exportChartText()">Download Text Chart</button>
+                <button onclick="copyChartReport()">Copy Chart</button>
+                <button class="gray" onclick="printChartReport()">Print / Save as PDF</button>
+                <button class="green" onclick="exportProgressBackup()">Download Progress Backup</button>
+                <button class="gray" onclick="triggerImportBackup()">Import Progress Backup</button>
+                <input type="file" id="backupImportFile" accept="application/json,.json" style="display:none" onchange="importProgressBackup(event)">
+            </div>
+            <div id="chartPreview" class="chart-preview"></div>
+            <div id="entriesList" class="empty-state">No entries yet.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const MINI_UNIT_LABEL = "Unit 0.0: Middle Ages Context for AP European History";
+
+const LEARNING_OBJECTIVES = [
+    "Explain how late medieval crises helped create the context for the Renaissance and Age of Discovery.",
+    "Use specific evidence to describe how plague, war, famine, and social breakdown affected European society.",
+    "Defend a historical claim about which crisis most shaped Europe’s transition out of the Middle Ages."
+];
+
+const STORAGE_KEY = 'apEuroMiniUnitEvidenceEntries';
+const STUDENT_KEY = 'apEuroMiniUnitStudentName';
+let entries = loadEntries();
+
+function init() {
+    renderObjectiveChecklist();
+    populateReferencePanel();
+    document.getElementById('studentName').addEventListener('blur', saveNameIfTyped);
+    updateStudentDisplay();
+    displayEntries();
+}
+
+function loadEntries() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e) { return []; }
+}
+
+function saveEntries() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+
+function renderObjectiveChecklist() {
+    const checklist = document.getElementById('objectiveChecklist');
+
+    checklist.innerHTML = LEARNING_OBJECTIVES.map((objective, index) => {
+        const id = `objective_${index}`;
+        return `<div class="concept-item">
+            <input class="objective-checkbox" type="checkbox" id="${id}" data-index="${index}" onchange="toggleObjectiveExplanation('${id}')">
+            <div class="objective-content">
+                <label class="objective-label" for="${id}">${escapeHTML(objective)}</label>
+                <div class="objective-explanation" id="explanation_${id}">
+                    <textarea placeholder="Explain how your evidence connects to this learning objective..."></textarea>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function toggleObjectiveExplanation(checkboxId) {
+    const checkbox = document.getElementById(checkboxId);
+    const explanation = document.getElementById('explanation_' + checkboxId);
+    if (!checkbox || !explanation) return;
+
+    if (checkbox.checked) {
+        explanation.classList.add('show');
+        const textarea = explanation.querySelector('textarea');
+        if (textarea) textarea.focus();
+    } else {
+        explanation.classList.remove('show');
+        const textarea = explanation.querySelector('textarea');
+        if (textarea) textarea.value = '';
+    }
+}
+
+function getSelectedObjectiveRecords() {
+    const selected = [];
+    document.querySelectorAll('#objectiveChecklist .objective-checkbox:checked').forEach(cb => {
+        const index = Number(cb.dataset.index);
+        const objective = LEARNING_OBJECTIVES[index];
+        if (!objective) return;
+        const textarea = cb.closest('.concept-item').querySelector('textarea');
+        selected.push({
+            objective,
+            explanation: textarea ? textarea.value.trim() : ''
+        });
+    });
+    return selected;
+}
+
+function populateReferencePanel() {
+    const panel = document.getElementById('referencePanel');
+    let html = `<div class="concept-title">${escapeHTML(MINI_UNIT_LABEL)}</div>`;
+    LEARNING_OBJECTIVES.forEach(obj => {
+        html += `<div class="concept-item"><span>✓ ${escapeHTML(obj)}</span></div>`;
+    });
+    panel.innerHTML = html;
+}
+
+function saveStudentName() {
+    const name = document.getElementById('studentName').value.trim();
+    if (!name) return showError('Type your name first, then click Save Name.');
+    localStorage.setItem(STUDENT_KEY, name);
+    updateStudentDisplay();
+    showSuccess('Name saved. You will not need to enter it for each entry.');
+}
+
+function saveNameIfTyped() {
+    const name = document.getElementById('studentName').value.trim();
+    if (name) {
+        localStorage.setItem(STUDENT_KEY, name);
+        updateStudentDisplay();
+    }
+}
+
+function getStudentName() {
+    return document.getElementById('studentName').value.trim() || localStorage.getItem(STUDENT_KEY) || '';
+}
+
+function updateStudentDisplay() {
+    const name = localStorage.getItem(STUDENT_KEY) || '';
+    document.getElementById('studentName').value = name;
+    document.getElementById('currentStudentDisplay').textContent = name ? 'Current student: ' + name : 'Current student: Not saved yet';
+}
+
+function addEntry() {
+    const studentName = getStudentName();
+    if (!studentName) return showError('Please enter your name once in Student Setup before saving.');
+    localStorage.setItem(STUDENT_KEY, studentName);
+    updateStudentDisplay();
+
+    const selectedObjectives = getSelectedObjectiveRecords();
+    const sourceType = document.getElementById('sourceType').value;
+    const sourceTitle = document.getElementById('sourceTitle').value.trim();
+    const sourceLocation = document.getElementById('sourceLocation').value.trim();
+    const sourceUrl = document.getElementById('sourceUrl').value.trim();
+    const evidence = document.getElementById('textbookExcerpt').value.trim();
+
+    if (!evidence) return showError('Please enter evidence before choosing learning-objective connections.');
+    if (!sourceTitle && !sourceLocation && !sourceUrl) return showError('Please cite the evidence before choosing learning-objective connections: add a source title, page number, or URL.');
+    if (selectedObjectives.length === 0) return showError('Please check at least one learning objective connected to this evidence.');
+
+    for (const selected of selectedObjectives) {
+        if (!selected.explanation) {
+            return showError('Please explain how your evidence connects to each checked learning objective.');
+        }
+    }
+
+    entries.push({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2),
+        unitLabel: MINI_UNIT_LABEL,
+        studentName,
+        sourceType,
+        sourceTitle,
+        sourceLocation,
+        sourceUrl,
+        textbookExcerpt: evidence,
+        conceptMappings: selectedObjectives.map(selected => ({
+            objective: selected.objective,
+            concept: selected.objective,
+            explanation: selected.explanation
+        })),
+        dateAdded: new Date().toLocaleDateString()
+    });
+
+    saveEntries();
+    clearCurrentEntryOnly(false);
+    showSuccess('Entry saved. Add another entry or export your chart when finished.');
+    displayEntries();
+}
+
+function clearCurrentEntryOnly(showMsg = true) {
+    ['sourceTitle','sourceLocation','sourceUrl','textbookExcerpt'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    document.getElementById('sourceType').value = 'Textbook';
+    renderObjectiveChecklist();
+    hideMessages();
+
+    if (showMsg) showSuccess('Current entry cleared. Saved work was not deleted.');
+}
+
+function resetMiniUnit() {
+    if (!confirm('This will delete saved entries for this mini-unit on this device. Export first if needed. Continue?')) return;
+    entries = [];
+    saveEntries();
+    clearCurrentEntryOnly(false);
+    displayEntries();
+    showSuccess('Saved entries for this mini-unit were reset.');
+}
+
+function fullResetEverything() {
+    if (!confirm('This clears the name and all saved entries for this mini-unit on this device. Make sure work has been exported first. Continue?')) return;
+    entries = [];
+    saveEntries();
+    localStorage.removeItem(STUDENT_KEY);
+    updateStudentDisplay();
+    clearCurrentEntryOnly(false);
+    displayEntries();
+    showSuccess('Full reset complete. The page is ready for the next student.');
+}
+
+function formatSource(entry) {
+    const bits = [];
+    if (entry.sourceType) bits.push(entry.sourceType);
+    if (entry.sourceTitle) bits.push(entry.sourceTitle);
+    if (entry.sourceLocation) bits.push(entry.sourceLocation);
+    if (entry.sourceUrl) bits.push(entry.sourceUrl);
+    return bits.join(' | ') || 'Source not recorded';
+}
+
+function truncate(text, length) {
+    text = String(text || '');
+    return text.length > length ? text.slice(0, length).trim() + '…' : text;
+}
+
+function buildRows() {
+    const rows = [];
+
+    entries.forEach(entry => {
+        (entry.conceptMappings || []).forEach(mapping => {
+            rows.push({
+                unit: entry.unitLabel || MINI_UNIT_LABEL,
+                learningObjective: mapping.objective || mapping.concept || '',
+                source: formatSource(entry),
+                evidence: entry.textbookExcerpt || '',
+                explanation: mapping.explanation || '',
+                date: entry.dateAdded || ''
+            });
+        });
+    });
+
+    rows.sort((a,b) => a.learningObjective.localeCompare(b.learningObjective));
+    return rows;
+}
+
+function displayEntries() {
+    const entriesList = document.getElementById('entriesList');
+
+    if (entries.length === 0) {
+        entriesList.innerHTML = '<div class="empty-state">No entries yet for this mini-unit.</div>';
+        document.getElementById('chartPreview').innerHTML = '';
+        return;
+    }
+
+    entriesList.innerHTML = entries.map(entry => `<div class="entry-card">
+        <button class="delete-btn" onclick="deleteEntry('${entry.id}')">Delete</button>
+        <h4>${escapeHTML(entry.unitLabel || MINI_UNIT_LABEL)}</h4>
+        <p><strong>Source:</strong> ${escapeHTML(formatSource(entry))}</p>
+        <p><strong>Evidence:</strong> <em>${escapeHTML(truncate(entry.textbookExcerpt, 180))}</em></p>
+        ${(entry.conceptMappings || []).map(m => `<div class="mapping-mini"><strong>LO:</strong> ${escapeHTML(truncate(m.objective || m.concept, 170))}<br><strong>Explanation:</strong> ${escapeHTML(truncate(m.explanation, 220))}</div>`).join('')}
+        <p class="small-note">Saved: ${escapeHTML(entry.dateAdded || '')}</p>
+    </div>`).join('');
+
+    renderChartPreview();
+}
+
+function deleteEntry(id) {
+    if (!confirm('Delete this saved entry?')) return;
+    entries = entries.filter(e => String(e.id) !== String(id));
+    saveEntries();
+    displayEntries();
+}
+
+function renderChartPreview() {
+    const rows = buildRows();
+
+    if (!rows.length) {
+        document.getElementById('chartPreview').innerHTML = '';
+        return;
+    }
+
+    document.getElementById('chartPreview').innerHTML = '<table><thead><tr><th>Learning Objective</th><th>Source / Page</th><th>Evidence</th><th>Explanation</th></tr></thead><tbody>' +
+        rows.map(r => `<tr><td class="lo-cell">${escapeHTML(r.learningObjective)}</td><td class="short-cell">${escapeHTML(r.source)}</td><td class="wide-cell">${escapeHTML(r.evidence)}</td><td class="wide-cell">${escapeHTML(r.explanation)}</td></tr>`).join('') + '</tbody></table>';
+}
+
+function reportTitle() {
+    const student = getStudentName() || 'Student';
+    return `AP European History Mini-Unit Evidence Chart - ${student}`;
+}
+
+function buildChartReportText() {
+    const rows = buildRows();
+    let text = reportTitle() + '\n';
+    text += MINI_UNIT_LABEL + '\n';
+    text += 'Exported: ' + new Date().toLocaleString() + '\n\n';
+
+    rows.forEach((r, i) => {
+        text += `${i+1}. Learning Objective: ${r.learningObjective}\n`;
+        text += `Source/Page: ${r.source}\n`;
+        text += `Evidence: ${r.evidence}\n`;
+        text += `Explanation: ${r.explanation}\n\n`;
+    });
+
+    return text;
+}
+
+function buildChartReportHTML() {
+    const rows = buildRows();
+    const rowHTML = rows.map(r => `<tr><td>${escapeHTML(r.learningObjective)}</td><td>${escapeHTML(r.source)}</td><td>${escapeHTML(r.evidence)}</td><td>${escapeHTML(r.explanation)}</td></tr>`).join('');
+
+    return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHTML(reportTitle())}</title><style>
+        body{font-family:Arial,sans-serif;margin:24px;color:#222;} h1{font-size:20px;margin-bottom:4px;} p{margin-top:0;color:#555;font-size:12px;} table{border-collapse:collapse;width:100%;font-size:11px;} th{background:#eee;text-align:left;padding:6px;border:1px solid #ccc;} td{vertical-align:top;padding:6px;border:1px solid #ccc;} tr:nth-child(even){background:#fafafa;} @media print{body{margin:10px;} table{font-size:10px;}}
+    </style></head><body><h1>${escapeHTML(reportTitle())}</h1><p>${escapeHTML(MINI_UNIT_LABEL)}</p><p>Exported: ${escapeHTML(new Date().toLocaleString())}</p><table><thead><tr><th>Learning Objective</th><th>Source / Page</th><th>Evidence</th><th>Explanation</th></tr></thead><tbody>${rowHTML}</tbody></table></body></html>`;
+}
+
+function checkEntriesBeforeExport() {
+    if (entries.length === 0) {
+        alert('No entries to export for this mini-unit.');
+        return false;
+    }
+    return true;
+}
+
+function safeFileName(name) {
+    return String(name || 'Student').replace(/[^a-z0-9]/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'Student';
+}
+
+function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function exportProgressBackup() {
+    const backup = {
+        app: 'AP European History Mini-Unit Evidence Tracker',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        studentName: getStudentName(),
+        miniUnitLabel: MINI_UNIT_LABEL,
+        entries: entries
+    };
+
+    downloadFile(JSON.stringify(backup, null, 2), `AP-Euro-Mini-Unit-Progress-Backup-${safeFileName(getStudentName())}-${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+}
+
+function triggerImportBackup() {
+    const input = document.getElementById('backupImportFile');
+    if (input) input.click();
+}
+
+function importProgressBackup(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            const importedEntries = Array.isArray(data) ? data : data.entries;
+
+            if (!Array.isArray(importedEntries)) {
+                showError('That file does not look like a Mini-Unit Evidence Tracker progress backup.');
+                event.target.value = '';
+                return;
+            }
+
+            if (!confirm('Import this progress backup? It will add saved entries and skip duplicates.')) {
+                event.target.value = '';
+                return;
+            }
+
+            const existingIds = new Set(entries.map(entry => String(entry.id)));
+            let added = 0;
+            let skipped = 0;
+
+            importedEntries.forEach(entry => {
+                const restored = { ...entry };
+                if (!restored.unitLabel) restored.unitLabel = MINI_UNIT_LABEL;
+                if (!restored.id) restored.id = Date.now() + '-' + Math.random().toString(36).slice(2);
+
+                const idKey = String(restored.id);
+
+                if (existingIds.has(idKey)) {
+                    skipped++;
+                    return;
+                }
+
+                entries.push(restored);
+                existingIds.add(idKey);
+                added++;
+            });
+
+            if (data.studentName) {
+                localStorage.setItem(STUDENT_KEY, data.studentName);
+                document.getElementById('studentName').value = data.studentName;
+                updateStudentDisplay();
+            }
+
+            saveEntries();
+            displayEntries();
+
+            showSuccess(`Progress backup imported. Added ${added} entr${added === 1 ? 'y' : 'ies'}${skipped ? ` and skipped ${skipped} duplicate${skipped === 1 ? '' : 's'}` : ''}.`);
+        } catch(err) {
+            showError('Could not import that backup file. Make sure it is the JSON progress backup from this tool.');
+        } finally {
+            event.target.value = '';
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+function exportChartText() {
+    if (!checkEntriesBeforeExport()) return;
+    downloadFile(buildChartReportText(), `AP-Euro-Mini-Unit-${safeFileName(getStudentName())}.txt`, 'text/plain');
+}
+
+function exportChartHTML() {
+    if (!checkEntriesBeforeExport()) return;
+    downloadFile(buildChartReportHTML(), `AP-Euro-Mini-Unit-${safeFileName(getStudentName())}.html`, 'text/html');
+}
+
+function copyChartReport() {
+    if (!checkEntriesBeforeExport()) return;
+
+    const report = buildChartReportText();
+
+    navigator.clipboard.writeText(report).then(() => {
+        alert('Chart copied.');
+    }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = report;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('Chart copied.');
+    });
+}
+
+function printChartReport() {
+    if (!checkEntriesBeforeExport()) return;
+
+    const w = window.open('', '_blank');
+    w.document.open();
+    w.document.write(buildChartReportHTML());
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 300);
+}
+
+function showSuccess(msg) {
+    const el = document.getElementById('successMessage');
+    el.textContent = '✓ ' + msg;
+    el.classList.add('show');
+    document.getElementById('errorMessage').classList.remove('show');
+    setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function showError(msg) {
+    const el = document.getElementById('errorMessage');
+    el.textContent = '⚠️ ' + msg;
+    el.classList.add('show');
+    document.getElementById('successMessage').classList.remove('show');
+}
+
+function hideMessages() {
+    document.getElementById('successMessage').classList.remove('show');
+    document.getElementById('errorMessage').classList.remove('show');
+}
+
+function escapeHTML(str) {
+    return String(str || '').replace(/[&<>'"]/g, c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        "'":'&#039;',
+        '"':'&quot;'
+    }[c]));
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
